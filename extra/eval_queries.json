@@ -1,0 +1,114 @@
+[
+  {
+    "query": "The test identifier contains a timestamp like run-2026-03-14 and changes on every execution",
+    "clause": "G1.3"
+  },
+  {
+    "query": "The test passes even when nothing was changed in the codebase",
+    "clause": "G1.2"
+  },
+  {
+    "query": "Test script writes exit code directly into reward.txt which inverts pass/fail",
+    "clause": "G1.7"
+  },
+  {
+    "query": "The verifier relies on time.sleep or wall clock duration rather than an injected clock",
+    "clause": "G1.5"
+  },
+  {
+    "query": "The oracle run was only executed once instead of twice to detect flake",
+    "clause": "G2.1"
+  },
+  {
+    "query": "Empty patch NOP run was skipped or never executed",
+    "clause": "G2.2"
+  },
+  {
+    "query": "A green oracle test run alone does not prove the task is deterministic or robust",
+    "clause": "G2.7"
+  },
+  {
+    "query": "An assertion in the test suite checks behavior never mentioned in the instruction",
+    "clause": "G3.1"
+  },
+  {
+    "query": "There are only 3 fail-to-pass tests which is thin coverage for this task",
+    "clause": "G3.2"
+  },
+  {
+    "query": "The test is named test_works or test_basic without explaining expected behavior",
+    "clause": "G3.5"
+  },
+  {
+    "query": "Test contains a vacuous check like assert is not None or assert True",
+    "clause": "G3.6"
+  },
+  {
+    "query": "pass_to_pass test list is completely empty leaving no regression protection",
+    "clause": "G3.8"
+  },
+  {
+    "query": "Instruction tells the model exactly which internal helper function and line number to modify",
+    "clause": "G4.1"
+  },
+  {
+    "query": "Instruction mentions test file paths and test function names leaking verification details",
+    "clause": "G4.2"
+  },
+  {
+    "query": "Instruction contains leftover TODO comments and placeholder text from template",
+    "clause": "G4.3"
+  },
+  {
+    "query": "Instruction states success criteria as simply making the pytest suite pass",
+    "clause": "G4.4"
+  },
+  {
+    "query": "Instruction specifies maximum runtime and jitter constraints but tests never assert them",
+    "clause": "G4.6"
+  },
+  {
+    "query": "Verification script runs pip install while network is disabled resulting in failure",
+    "clause": "G5.1"
+  },
+  {
+    "query": "Dockerfile pins apt package version like libssl-dev=3.0.11 which breaks when package mirrors update",
+    "clause": "G5.2"
+  },
+  {
+    "query": "Configured memory in task.toml is only 1024MB which is below the minimum limit",
+    "clause": "G5.5"
+  },
+  {
+    "query": "Test files were placed into solution golden.patch instead of tests.patch",
+    "clause": "G6.1"
+  },
+  {
+    "query": "Solution script solve.sh attempts to download files from internet during patching",
+    "clause": "G6.2"
+  },
+  {
+    "query": "Archive includes runs directory instead of unpacking cleanly to root bundle",
+    "clause": "G6.4"
+  },
+  {
+    "query": "Difficulty explanation is just the word Medium without specific technical justification",
+    "clause": "G7.2"
+  },
+  {
+    "query": "Task marked as Not Fixable even though bug is entirely within Dockerfile and test script",
+    "clause": "G8.2"
+  },
+  {
+    "query": "Reviewer reduced task scope and deleted requirements to make failing tests pass",
+    "clause": "G8.3"
+  },
+  {
+    "query": "Static linter passed clean but runtime tests still failed",
+    "clause": "G9.1"
+  },
+  {
+    "query": "Reviewer accepted automated tool output without verifying the underlying patch behavior",
+    "clause": "G9.3"
+  }
+]

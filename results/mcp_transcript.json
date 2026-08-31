@@ -1,0 +1,197 @@
+[
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "tools": [
+          {
+            "name": "validate_task",
+            "description": "Scan a task directory and return structured defect findings matching authoring guidelines.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Absolute or relative path to task directory"
+                }
+              },
+              "required": [
+                "path"
+              ]
+            }
+          },
+          {
+            "name": "explain_defect",
+            "description": "Return the exact guideline clause from corpus/guidelines.md quoting the violated authoring rule.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "rule_key": {
+                  "type": "string",
+                  "description": "Rule identifier or clause key (e.g. G1.3, NETWORK_DURING_VERIFICATION)"
+                }
+              },
+              "required": [
+                "rule_key"
+              ]
+            }
+          },
+          {
+            "name": "propose_fix",
+            "description": "Generate a unified diff fix for a detected defect without modifying disk.",
+            "inputSchema": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "description": "Path to task directory"
+                },
+                "rule_key": {
+                  "type": "string",
+                  "description": "Defect rule key"
+                }
+              },
+              "required": [
+                "path",
+                "rule_key"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "validate_task",
+        "arguments": {
+          "path": "tasks/clean-cache-eviction"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"task\": \"tasks\\\\clean-cache-eviction\",\n  \"total_findings\": 0,\n  \"findings\": []\n}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "validate_task",
+        "arguments": {
+          "path": "tasks/broken-retry-backoff"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"task\": \"tasks\\\\broken-retry-backoff\",\n  \"total_findings\": 8,\n  \"findings\": [\n    {\n      \"id\": \"FINDING_001\",\n      \"rule_key\": \"EMPTY_PASS_TO_PASS\",\n      \"severity\": \"MAJOR\",\n      \"file\": \"tests/config.json\",\n      \"description\": \"pass_to_pass test list is empty, leaving the task with zero regression protection\",\n      \"suggested_fix\": \"Add all unchanged regression tests to pass_to_pass\"\n    },\n    {\n      \"id\": \"FINDING_002\",\n      \"rule_key\": \"NON_DETERMINISTIC_TEST_ID\",\n      \"severity\": \"BLOCKER\",\n      \"file\": \"tests/config.json\",\n      \"description\": \"Test identifier 'tests/test_retry.py::test_retry_on_503[run-2026-03-14T09:22:01Z]' contains dynamic timestamp, hypothesis hash, or uuid\",\n      \"suggested_fix\": \"Use deterministic, reproducible parameterization IDs or explicit test function names\"\n    },\n    {\n      \"id\": \"FINDING_003\",\n      \"rule_key\": \"TEMPLATED_TEST_NAME\",\n      \"severity\": \"MINOR\",\n      \"file\": \"tests/config.json\",\n      \"description\": \"Test identifier 'tests/test_retry.py::test_works' uses rejected templated/placeholder name\",\n      \"suggested_fix\": \"Rename test to describe the specific behavior and expected outcome\"\n    },\n    {\n      \"id\": \"FINDING_004\",\n      \"rule_key\": \"NETWORK_DURING_VERIFICATION\",\n      \"severity\": \"BLOCKER\",\n      \"file\": \"tests/test.sh\",\n      \"description\": \"Package installation detected in verification script while network is disabled\",\n      \"suggested_fix\": \"Move all package installation commands to environment/Dockerfile build phase\"\n    },\n    {\n      \"id\": \"FINDING_005\",\n      \"rule_key\": \"INVERTED_REWARD_EXIT_CODE\",\n      \"severity\": \"BLOCKER\",\n      \"file\": \"tests/test.sh\",\n      \"description\": \"Directly writing $? to reward.txt inverts reward signal (0=pass becomes 0 reward)\",\n      \"suggested_fix\": \"Write 1 on exit code 0 and 0 on non-zero exit code\"\n    },\n    {\n      \"id\": \"FINDING_006\",\n      \"rule_key\": \"PINNED_APT_VERSION\",\n      \"severity\": \"MAJOR\",\n      \"file\": \"environment/Dockerfile\",\n      \"description\": \"Pinned apt package version detected on unpinned base image (causes build failure on mirror update)\",\n      \"suggested_fix\": \"Remove '=version' constraint from apt-get install or pin base image with @sha256: digest\"\n    },\n    {\n      \"id\": \"FINDING_007\",\n      \"rule_key\": \"AUTHORING_RESIDUE\",\n      \"severity\": \"MAJOR\",\n      \"file\": \"task.toml\",\n      \"description\": \"Unfilled authoring placeholder/TODO found in task.toml\",\n      \"suggested_fix\": \"Provide complete, accurate difficulty_explanation or metadata description\"\n    },\n    {\n      \"id\": \"FINDING_008\",\n      \"rule_key\": \"VACUOUS_ASSERTION\",\n      \"severity\": \"BLOCKER\",\n      \"file\": \"tests/tests.patch\",\n      \"description\": \"Vacuous assertion detected (e.g. assert isinstance(rows, list) or assert ... is not None)\",\n      \"suggested_fix\": \"Assert exact parsed values, return structures, and error states\"\n    }\n  ]\n}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "explain_defect",
+        "arguments": {
+          "rule_key": "NETWORK_DURING_VERIFICATION"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"rule_key\": \"NETWORK_DURING_VERIFICATION\",\n  \"clause\": \"G5.1\",\n  \"title\": \"No network during verification\",\n  \"severity\": \"BLOCKER\",\n  \"quote\": \"The verifier runs with network_mode = 'no-network'. Any package installation, download, or registry access at verification time is a BLOCKER. Install at build time in the Dockerfile.\"\n}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "propose_fix",
+        "arguments": {
+          "path": "tasks/broken-retry-backoff",
+          "rule_key": "NETWORK_DURING_VERIFICATION"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"rule_key\": \"NETWORK_DURING_VERIFICATION\",\n  \"diff\": \"--- a/tests/test.sh\\n+++ b/tests/test.sh\\n@@ -2,2 +2,0 @@\\n-pip install requests-mock pytest-timeout\\n--- a/environment/Dockerfile\\n+++ b/environment/Dockerfile\\n@@ -7,1 +7,2 @@\\n+RUN pip install requests-mock pytest-timeout\\n RUN pip install -e .\\n\"\n}"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "validate_task",
+        "arguments": {
+          "path": "tasks/broken-csv-parser"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\n  \"task\": \"tasks\\\\broken-csv-parser\",\n  \"total_findings\": 7,\n  \"findings\": [\n    {\n      \"id\": \"FINDING_001\",\n      \"rule_key\": \"DISJOINT_TEST_SETS_VIOLATION\",\n      \"severity\": \"BLOCKER\",\n      \"file\": \"tests/config.json\",\n      \"description\": \"Tests appear in both fail_to_pass and pass_to_pass: ['tests/test_csv.py::test_quoted_field_with_comma']\",\n      \"suggested_fix\": \"Ensure test sets are disjoint based on empirical NOP vs Oracle diff\"\n    },\n    {\n      \"id\": \"FINDING_002\",\n      \"rule_key\": \"TEMPLATED_TEST_NAME\",\n      \"severity\": \"MINOR\",\n      \"file\": \"tests/config.json\",\n      \"description\": \"Test identifier 'tests/test_csv.py::test_basic' uses rejected templated/placeholder name\",\n      \"suggested_fix\": \"Rename test to describe the specific behavior and expected outcome\"\n    },\n    {\n      \"id\": \"FINDING_003\",\n      \"rule_key\": \"NON_DETERMINISTIC_TEST_ID\",\n      \"severity\": \"BLOCKER\",\n      \"file\": \"tests/config.json\",\n      \"description\": \"Test identifier 'tests/test_csv.py::test_roundtrip_property[hypothesis-3f9c1a2b]' contains dynamic timestamp, hypothesis hash, or uuid\",\n      \"suggested_fix\": \"Use deterministic, reproducible parameterization IDs or explicit test function names\"\n    },\n    {\n      \"id\": \"FINDING_004\",\n      \"rule_key\": \"INVALID_RESOURCE_LIMITS\",\n      \"severity\": \"MAJOR\",\n      \"file\": \"task.toml\",\n      \"description\": \"Configured cpus=8 violates resource policy (must be 2 or 4)\",\n      \"suggested_fix\": \"Set cpus = 2 or cpus = 4 in [environment]\"\n    },\n    {\n      \"id\": \"FINDING_005\",\n      \"rule_key\": \"INVALID_RESOURCE_LIMITS\",\n      \"severity\": \"MAJOR\",\n      \"file\": \"task.toml\",\n      \"description\": \"Configured memory_mb=1024 out of bounds (must be 2048..16384)\",\n      \"suggested_fix\": \"Set memory_mb between 2048 and 16384\"\n    },\n    {\n      \"id\": \"FINDING_006\",\n      \"rule_key\": \"INVALID_RESOURCE_LIMITS\",\n      \"severity\": \"MAJOR\",\n      \"file\": \"task.toml\",\n      \"description\": \"build_timeout_sec=2400 exceeds maximum limit of 1800s\",\n      \"suggested_fix\": \"Set build_timeout_sec to 1800 or less\"\n    },\n    {\n      \"id\": \"FINDING_007\",\n      \"rule_key\": \"VACUOUS_ASSERTION\",\n      \"severity\": \"BLOCKER\",\n      \"file\": \"tests/tests.patch\",\n      \"description\": \"Vacuous assertion detected (e.g. assert isinstance(rows, list) or assert ... is not None)\",\n      \"suggested_fix\": \"Assert exact parsed values, return structures, and error states\"\n    }\n  ]\n}"
+          }
+        ]
+      }
+    }
+  }
+]

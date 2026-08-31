@@ -1,0 +1,77 @@
+{
+  "original_suite": {
+    "before": {
+      "exit_code": 1,
+      "passed": [
+        "task-review/tests/test_pricing.py::test_bronze_tier_gets_no_discount",
+        "task-review/tests/test_pricing.py::test_discount_works",
+        "task-review/tests/test_pricing.py::test_total_is_rounded_to_two_places"
+      ],
+      "failed": [
+        "task-review/tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+        "task-review/tests/test_pricing.py::test_gold_tier_gets_ten_percent_off",
+        "task-review/tests/test_pricing.py::test_silver_tier_gets_five_percent_off"
+      ]
+    },
+    "after": {
+      "exit_code": 0,
+      "passed": [
+        "task-review/tests/test_pricing.py::test_bronze_tier_gets_no_discount",
+        "task-review/tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+        "task-review/tests/test_pricing.py::test_discount_works",
+        "task-review/tests/test_pricing.py::test_gold_tier_gets_ten_percent_off",
+        "task-review/tests/test_pricing.py::test_silver_tier_gets_five_percent_off",
+        "task-review/tests/test_pricing.py::test_total_is_rounded_to_two_places"
+      ],
+      "failed": []
+    },
+    "empirical_f2p": [
+      "task-review/tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+      "task-review/tests/test_pricing.py::test_gold_tier_gets_ten_percent_off",
+      "task-review/tests/test_pricing.py::test_silver_tier_gets_five_percent_off"
+    ],
+    "empirical_p2p": [
+      "task-review/tests/test_pricing.py::test_bronze_tier_gets_no_discount",
+      "task-review/tests/test_pricing.py::test_discount_works",
+      "task-review/tests/test_pricing.py::test_total_is_rounded_to_two_places"
+    ],
+    "config_f2p": [
+      "tests/test_pricing.py::test_silver_tier_gets_five_percent_off",
+      "tests/test_pricing.py::test_gold_tier_gets_ten_percent_off",
+      "tests/test_pricing.py::test_bulk_discount_applies_at_ten_thousand",
+      "tests/test_pricing.py::test_total_is_rounded_to_two_places",
+      "tests/test_pricing.py::test_discount_works"
+    ],
+    "config_p2p": []
+  },
+  "replacement_suite": {
+    "before": {
+      "exit_code": 1,
+      "passed": [],
+      "failed": [
+        "task-review/tests/test_replacement_pricing.py::test_req1_tier_discounts_applied_correctly",
+        "task-review/tests/test_replacement_pricing.py::test_req2_bulk_discount_boundary_more_than_ten_thousand",
+        "task-review/tests/test_replacement_pricing.py::test_req3_promotional_credit_subtraction_and_zero_floor",
+        "task-review/tests/test_replacement_pricing.py::test_req4_unknown_tier_raises_exception",
+        "task-review/tests/test_replacement_pricing.py::test_req5_half_away_from_zero_rounding"
+      ]
+    },
+    "after": {
+      "exit_code": 1,
+      "passed": [
+        "task-review/tests/test_replacement_pricing.py::test_req1_tier_discounts_applied_correctly",
+        "task-review/tests/test_replacement_pricing.py::test_req4_unknown_tier_raises_exception"
+      ],
+      "failed": [
+        "task-review/tests/test_replacement_pricing.py::test_req2_bulk_discount_boundary_more_than_ten_thousand",
+        "task-review/tests/test_replacement_pricing.py::test_req3_promotional_credit_subtraction_and_zero_floor",
+        "task-review/tests/test_replacement_pricing.py::test_req5_half_away_from_zero_rounding"
+      ]
+    },
+    "f2p": [
+      "task-review/tests/test_replacement_pricing.py::test_req1_tier_discounts_applied_correctly",
+      "task-review/tests/test_replacement_pricing.py::test_req4_unknown_tier_raises_exception"
+    ],
+    "p2p": []
+  }
+}
