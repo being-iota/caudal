@@ -1,4 +1,4 @@
-# Caudal AI Labs — Research Internship Assessment (Part 3: Build)
+# Caudal AI Labs (Part 3: Build)
 
 A reproducible, CPU-only research implementation covering post-training in simulation, empirical black-box model weakness probing, and adversarial task review, along with an MCP Task-QA server and guideline retrieval evaluation.
 
